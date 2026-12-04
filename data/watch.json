@@ -1487,5 +1487,228 @@
    "These records were made with AI models made by Anthropic. No source read here makes Anthropic a party to this matter."
   ],
   "touches": []
+ },
+ {
+  "id": "anthropic-lattice-papers-2026-11",
+  "date": "2026-11-30",
+  "thread": "crypto-findings-2026-12",
+  "title": "Anthropic publishes four papers on lattice cryptography, including quantum algorithms against the lattices behind two new US standards",
+  "claimed_by": "Anthropic",
+  "standing": "An AI developer on this map. It says a model of its own found the results, and it later signed the companies’ statement on the same subject (see the next record on this thread).",
+  "claim": "The results were discovered by an internal research Claude model.",
+  "source": "Anthropic, “Four papers on lattices: a Lean 4 formalization” (README of the lattices folder in its formal-math repository)",
+  "url": "https://github.com/anthropics/formal-math/tree/main/lattices",
+  "kind": "documented",
+  "status": "partly checked",
+  "why": "A developer reports that its own model found new attacks on the mathematics behind ML-KEM and ML-DSA, the post-quantum standards that organisations are being asked to move to.",
+  "checks": [
+   {
+    "what": "The papers’ own scope. The first is titled “Galactic quasi-polynomial quantum algorithms for integral and module lattices”, and the README says: “The results are asymptotic, and the algorithms are not practical for the parameter sets of ML-KEM and ML-DSA.”",
+    "result": "supports",
+    "source": "Anthropic, lattices README",
+    "url": "https://github.com/anthropics/formal-math/tree/main/lattices",
+    "verified": "primary"
+   },
+   {
+    "what": "The Cryptography Incident Review Group’s “Initial Assessment of Anthropic's Findings on Lattice Cryptography” (30 Nov 2026): “the scale of the new attack is galactic.” and “At present, the reported attack falls far short of compromising the current NIST standards”. Its footnote on cost puts even about 2^1000 quantum operations far below the attack’s cost for ML-KEM-512 and ML-DSA-44. It also says “other findings in its report strengthen the theoretical foundation for cryptography based on unstructured lattices.”",
+    "result": "supports",
+    "source": "Cryptography Incident Review Group, 30 Nov 2026",
+    "url": "https://cirg.org/statements/1/",
+    "verified": "primary"
+   },
+   {
+    "what": "IBM Research (Vadim Lyubashevsky, 1 Dec 2026), on the two standards: “they do not currently pose a practical threat to either standard”. The post explains that the standards add security by “keeping the ring degree fixed at 256 and increasing only the module rank”.",
+    "result": "supports",
+    "source": "IBM Research blog, 1 Dec 2026",
+    "url": "https://research.ibm.com/blog/anthropic-pqc-security",
+    "verified": "primary"
+   }
+  ],
+  "responses": [
+   {
+    "who": "The Cryptography Incident Review Group",
+    "what": "“We recommend continuing the transition to post-quantum cryptography.”",
+    "source": "Initial Assessment, 30 Nov 2026",
+    "url": "https://cirg.org/statements/1/"
+   }
+  ],
+  "open": [
+   "That a model found the results is Anthropic’s own account; no independent account of how they were found was read.",
+   "Who convened the review group and how many members it has: its assessment does not say. The IBM post’s author says he is a coauthor of it.",
+   "A full review of the four papers beyond the group’s initial assessment."
+  ],
+  "cautions": [
+   "This record was gathered and worded with AI models made by Anthropic, which is a party here: its papers are on this thread and it signed the companies’ statement. A person independent of Anthropic should re-read these sources.",
+   "IBM co-developed the two standards, and the IBM post’s author says he coauthored the review group’s assessment.",
+   "The README says the formal proofs “were written by AI models”. That a proof checks in Lean says the stated theorems follow; it does not say what they mean for real parameters."
+  ],
+  "touches": [
+   "anthropic"
+  ]
+ },
+ {
+  "id": "us-crypto-statement-2026-12",
+  "date": "2026-12-02",
+  "thread": "crypto-findings-2026-12",
+  "title": "Three US agencies say AI companies disclosed discoveries affecting some cryptography in use, and urge a move to post-quantum algorithms",
+  "claimed_by": "The Office of the National Cyber Director, the National Security Agency and the Cybersecurity and Infrastructure Security Agency",
+  "standing": "The US government’s offices for cyber policy, signals intelligence and civilian cyber defence, writing in consultation with the companies.",
+  "claim": "American SI companies have disclosed discoveries that impact the security of some cryptography currently in use",
+  "source": "CISA, “Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities”, 2 Dec 2026",
+  "url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities",
+  "kind": "documented",
+  "status": "partly checked",
+  "why": "A government statement that private AI findings affect cryptography in use, without naming the findings or the companies that made them.",
+  "checks": [
+   {
+    "what": "The same statement on the risk: “Our current assessment, in consultation with these technology companies, is that recent SI advances do not present an immediate and widespread threat to that cryptography”. It uses “SI” for “Super Intelligence (SI)” and cites Executive Order 14412 (“Securing the Nation Against Advanced Cryptographic Attacks”).",
+    "result": "supports",
+    "source": "CISA, 2 Dec 2026",
+    "url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities",
+    "verified": "primary"
+   },
+   {
+    "what": "The companies’ statement of the same day, signed by “Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, and Oracle”: “We strongly support the guidance issued by the U.S. government urging organizations to move to the algorithms”. It names no finding and says nothing of Anthropic’s lattice papers.",
+    "result": "partly supports",
+    "source": "Anthropic’s copy of the joint statement, 2 Dec 2026",
+    "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+    "verified": "primary"
+   },
+   {
+    "what": "The NSA’s own advisory of 2 Dec 2026.",
+    "result": "could not read",
+    "source": "NSA press release",
+    "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation",
+    "verified": "unverified"
+   },
+   {
+    "what": "The Financial Times report, as relayed by The Decoder (4 Dec 2026), that the findings came from OpenAI and Anthropic, that RSA-2048 “hasn't been affected so far, two people familiar with the matter said”, and that “The new findings affect other algorithms currently in use”. The Financial Times itself could not be read.",
+    "result": "partly supports",
+    "source": "The Decoder, citing the Financial Times",
+    "url": "https://the-decoder.com/confidential-anthropic-and-openai-research-prompted-the-call-to-move-to-post-quantum-cryptography/",
+    "verified": "secondary"
+   },
+   {
+    "what": "A New York Times report, as relayed by The Decoder, that “The NSA had previously asked OpenAI and Anthropic to pause their cryptography research”. The New York Times itself could not be read.",
+    "result": "could not read",
+    "source": "The Decoder, citing the New York Times",
+    "url": "https://the-decoder.com/confidential-anthropic-and-openai-research-prompted-the-call-to-move-to-post-quantum-cryptography/",
+    "verified": "secondary"
+   }
+  ],
+  "responses": [
+   {
+    "who": "OpenAI, as relayed",
+    "what": "Coverage of the Financial Times report says OpenAI did not respond to the paper’s request for comment. Not read at the source."
+   }
+  ],
+  "open": [
+   "Which discoveries the statement means, which companies made them, and which cryptography they affect. Neither statement says.",
+   "Whether they are the results in Anthropic’s published lattice papers. Neither statement says."
+  ],
+  "cautions": [
+   "This record was gathered and worded with AI models made by Anthropic, which is a party here: its papers are on this thread and it signed the companies’ statement. A person independent of Anthropic should re-read these sources."
+  ],
+  "touches": [
+   "us-administration",
+   "anthropic",
+   "openai",
+   "meta",
+   "microsoft"
+  ]
+ },
+ {
+  "id": "shkreli-p-bqp-2026-12",
+  "date": "2026-12-04",
+  "thread": "crypto-findings-2026-12",
+  "title": "An investor posts, citing unnamed sources, that OpenAI disclosed a proof that P equals BQP to the US intelligence community",
+  "claimed_by": "Martin Shkreli, on X",
+  "standing": "An investor and commentator. OfficeChai reports that he co-founded DL Software, the company that makes Godel Terminal, where he says the headlines were first posted, and that he “has said publicly that he is an OpenAI shareholder.”",
+  "claim": "**OPENAI DISCLOSES P=BQP TO INTELLIGENCE COMMUNITY, SOURCES",
+  "source": "his post on X, 4 Dec 2026, read on a screenshot given to this project",
+  "kind": "claimed",
+  "status": "partly checked",
+  "why": "It circulated widely on the day the government’s statement was being reported, and it names a result in complexity theory that, if true, would let ordinary computers break the cryptography that quantum computers are expected to break.",
+  "checks": [
+   {
+    "what": "A paper, preprint or statement from OpenAI on P and BQP, sought in news coverage of 4 Dec 2026.",
+    "result": "not found",
+    "source": "news coverage, 4 Dec 2026",
+    "verified": "unverified"
+   },
+   {
+    "what": "The government statement of 2 Dec 2026 (the record before this one) says AI companies disclosed discoveries affecting “some cryptography currently in use”. It names no company and no result in complexity theory.",
+    "result": "does not support",
+    "source": "CISA, 2 Dec 2026",
+    "url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities",
+    "verified": "primary"
+   },
+   {
+    "what": "OfficeChai’s account: the claim “rest[s] on a single source” and “Shkreli has not named the ‘sources’”.",
+    "result": "does not support",
+    "source": "OfficeChai",
+    "url": "https://officechai.com/ai/martin-shkreli-claims-openai-has-disclosed-a-pbqp-result-to-us-intelligence-says-p-256-curve-has-a-practical-break/",
+    "verified": "secondary"
+   }
+  ],
+  "responses": [
+   {
+    "who": "OpenAI",
+    "what": "No statement on this claim was found by 4 Dec 2026."
+   }
+  ],
+  "travelled": [
+   {
+    "date": "2026-12-04",
+    "who": "Martin Shkreli, on X",
+    "said": "posted on Godel Terminal 5 min ago: **OPENAI DISCLOSES P=BQP TO INTELLIGENCE COMMUNITY, SOURCES **OPENAI ALGORITHM FOR P=BQP IS PRESENTLY GALACTIC, BUT NOT EXPECTED TO STAY, SOURCES **MOST CRYPTOGRAPHY WILL BE AFFECTED, CURRENT SYSTEMS WILL NOT “WEATHER THE STORM”, SOURCES",
+    "source": "his post on X, read on a screenshot given to this project",
+    "verified": "secondary",
+    "cites": "Godel Terminal, and “SOURCES”, unnamed"
+   },
+   {
+    "date": "2026-12-04",
+    "who": "Martin Shkreli, on X, in the same thread",
+    "said": "**NSA/NIST ACTIONS EXPECTED TO SOFTEN THE BLOW, SOURCES **ALGORITHM WILL LIKELY HAVE NON-GALACTIC IMPLEMENTATION, SOURCES",
+    "source": "his post on X, read on a screenshot given to this project",
+    "verified": "secondary",
+    "cites": "“SOURCES”, unnamed",
+    "changed": "From an algorithm “PRESENTLY GALACTIC, BUT NOT EXPECTED TO STAY” to one that “WILL LIKELY HAVE” a non-galactic implementation. Adds the NSA and NIST."
+   },
+   {
+    "date": "2026-12-04",
+    "who": "Martin Shkreli, on X",
+    "said": "** P-256 CURVE HAS PRACTICAL BREAK, SOURCES",
+    "source": "his post on X, as embedded by OfficeChai",
+    "url": "https://x.com/MartinShkreli/status/2128943255794630676",
+    "verified": "secondary",
+    "cites": "“SOURCES”, unnamed",
+    "changed": "From an algorithm that is galactic for now to a “PRACTICAL BREAK” of one named curve, P-256."
+   },
+   {
+    "date": "2026-12-04",
+    "who": "Bitcoin News, on X",
+    "said": "BREAKING: MARTIN SHKRELI CLAIMS OPENAI HAS DISCOVERED P=BQP Citing unnamed sources, Shkreli’s Godel Terminal reports: - OpenAI disclosed a P=BQP breakthrough to the U.S. intelligence community. - A practical attack against the P-256 elliptic curve exists.",
+    "source": "its post on X, read only as a search result",
+    "url": "https://x.com/BitcoinNewsCom/status/2128948344324333604",
+    "verified": "unverified",
+    "cites": "Shkreli and Godel Terminal",
+    "changed": "“DISCLOSES” becomes “HAS DISCOVERED”; the headlines are attributed to Godel Terminal; “PRACTICAL BREAK” becomes “A practical attack … exists”. The posts’ “PRESENTLY GALACTIC” is not carried over."
+   }
+  ],
+  "travelled_summary": "Four steps on one day, every one from the same posts. The coverage found repeats them; none found gives a second source for the claim.",
+  "open": [
+   "Who the sources are, and whether OpenAI disclosed anything about P and BQP.",
+   "The order of the posts within the day: the screenshot shows the thread, and the P-256 post was read only as embedded by OfficeChai."
+  ],
+  "cautions": [
+   "P = BQP is a statement in complexity theory: that every problem a quantum computer can solve efficiently can also be solved efficiently by an ordinary computer. No proof of it has been published. Most theorists expect it to be false.",
+   "The word “galactic” appears earlier in the title of the first of Anthropic’s four lattice papers and in the review group’s assessment of them (the first record on this thread). The posts cite neither, and nothing read here says whether the word came from them.",
+   "OfficeChai describes “a commercial interest in Godel Terminal.”",
+   "This record was gathered and worded with AI models made by Anthropic, which is a party here: its papers are on this thread and it signed the companies’ statement. A person independent of Anthropic should re-read these sources."
+  ],
+  "touches": [
+   "openai"
+  ]
  }
 ]
