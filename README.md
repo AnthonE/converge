@@ -2,7 +2,7 @@
 
 A linked map of what the movements around AI say they serve, who carries each ideal, what it runs on, what has
 happened, who pays and who evaluates, how each ideal takes hold, and what the ancient world already called it.
-Its fourth tab, the Watch, is a timeline of claims in circulation and the evidence for each.
+Its fourth tab, the Watch, is a timeline of claims being made and the evidence for each.
 
 **This is a record, not a verdict.** Movements are described in their own words and in published reporting.
 Every quotation, event and claim carries its source and a flag for how it was checked. A claim on the Watch is not
@@ -127,7 +127,17 @@ No person has yet re-read the sources; models did every step. These tools make t
 - **A Watch entry** needs: `id`, `date`, `title` (neutral), `claimed_by`, `standing` (how the speaker stands to the
   matter), `claim` (their words), `source`, `url`, `kind` (claimed / reported / alleged / documented /
   first-person) and `status` (not checked / partly checked / checked / not supported / source not found). Then
-  `checks` (what was looked for, where, the result, the flag), `responses`, `open` and `cautions`. Optional: `why`
+  `checks` (what was looked for, where, the result, the flag), `responses`, `open` and `cautions`. Each entry also
+  says what it `rests_on` once traced, and the Watch shows each on its own shelf, strongest first:
+  `record` (the subject's own document or an official record supports it, read at the source: a filing, a published
+  study, a government statement), `reporting` (a named outlet's or organisation's account supports it; no record
+  does yet), `testimony` (a first-person account; every `first-person` entry and only those) and `circulation`
+  (posts, relays and theories where the trace reached nothing firmer). The tier is set by what the trace reached, not
+  by where the claim came in: a relay that leads to a filing rests on the record. The checker holds each tier to its
+  checks: `record` needs a supporting check read at the source, `reporting` and `testimony` a supporting check, and
+  a claim `not supported` or `source not found` rests on circulation. Circulation is folded at the bottom of the
+  Watch and left out of `feed.xml`. A thread whose claims rest on different things is shown on each shelf with
+  the claims that belong there, and says where the rest of it sits. Optional: `why`
   (one line on why the entry is on the map) and `travelled`, the claim's path from source to source, oldest first:
   each step has `date`, `who`, `said` (their exact words), `source`, and where it can `url`, `verified` and `cites`
   (what it gives as its source); every step after the first says in `changed`, neutrally, what it added or dropped.

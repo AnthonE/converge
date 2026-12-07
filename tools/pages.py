@@ -32,6 +32,12 @@ VERIFIED = {'primary': 'machine-checked at the source', 'secondary': 'machine-ch
 STATUS = {'not checked': 'Not yet checked', 'partly checked': 'Partly checked',
           'checked': 'Checked: the sources say what the claim says', 'not supported': 'Checked: the sources read do not support it',
           'source not found': 'No primary source found yet'}
+# What a Watch claim rests on, once traced (build.py checks it; site/watch.js shows each on its own shelf).
+RESTS = {'record': 'On the record', 'reporting': 'Reported', 'testimony': 'Testimony', 'circulation': 'In circulation'}
+RESTS_NOTE = {'record': 'The subject’s own document or an official record supports the claim, read at the source.',
+              'reporting': 'A named outlet’s or organisation’s account supports the claim; no record does yet.',
+              'testimony': 'A first-person account: what the speaker says they saw or lived.',
+              'circulation': 'Tracing it reached nothing firmer than posts and relays. It is here to show what is being said, not because anything supports it.'}
 RESULT = {'supports': 'supports', 'partly supports': 'partly supports', 'does not support': 'does not support',
           'not found': 'not found', 'could not read': 'could not be read'}
 PHASE = {'met': 'met', 'partly': 'partly met', 'not_met': 'not met', 'unknown': 'unknown'}
@@ -301,7 +307,8 @@ def own_voice(ix, n):
 def describe(ix, rid, kind, x):
     """The preview text: the record's own words with who said them and how it was checked; never new framing."""
     if kind == 'watch':
-        s = f'{x["claimed_by"]}: “{clip(x["claim"], 180)}” A claim on the Watch ({STATUS.get(x["status"], x["status"])}). ' \
+        s = f'{x["claimed_by"]}: “{clip(x["claim"], 180)}” A claim on the Watch (rests on: {RESTS[x["rests_on"]].lower()}; ' \
+            f'{STATUS.get(x["status"], x["status"]).lower()}). ' \
             'A claim on the Watch is not a finding.'
     elif kind == 'method':
         s = x.get('plain') or name(x)
@@ -509,6 +516,7 @@ class Writer:
                          or (rx and rx.search(json.dumps(w, ensure_ascii=False)))), key=lambda w: str(w['date']), reverse=True)
         block('Claims on the Watch', len(claims), [self.item(
             f'<span class="rec-date">{E(w["date"])} </span>{self.rec(w["id"], w["title"], is_gated(ix, "watch", w))}'
+            f'<span class="lane">rests on: {E(RESTS[w["rests_on"]].lower())}</span>'
             f'<span class="lane">{E(STATUS.get(w["status"], w["status"]))}</span>', is_gated(ix, 'watch', w)) for w in claims[:3]])
         if not blocks:
             return ''
@@ -631,7 +639,7 @@ class Writer:
         mark = 're-read by a person' if total and done == total else (f're-read by a person: {done} of {total} sources' if done
                                                                        else 'not yet re-read by a person')
         out = [f'<header class="rec-head"><p class="kicker">A claim on the Watch</p>'
-               f'<p class="claim-head"><time>{E(w["date"])}</time> <span class="claim-status status-{E(w["status"].replace(" ", "-"))}">'
+               f'<p class="claim-head"><time>{E(w["date"])}</time> <span class="claim-rests rests-{E(w["rests_on"])}">{E(RESTS[w["rests_on"]])}</span> <span class="claim-status status-{E(w["status"].replace(" ", "-"))}">'
                f'{E(STATUS.get(w["status"], w["status"]))}</span> <span class="lane">{E(w.get("kind"))}</span> '
                f'<span class="lane reread-mark{" is-done" if total and done == total else ""}">{E(mark)}</span></p>'
                f'<h1 class="rec-title">{E(w["title"])}</h1>'
@@ -640,6 +648,7 @@ class Writer:
             out.append(f'<p class="claim-standing">Who is speaking: {E(w["standing"])}</p>')
         if w.get('why'):
             out.append(f'<p class="claim-why">Why this is here: {E(w["why"])}</p>')
+        out.append(f'<p class="claim-rests-note">What it rests on: {E(RESTS[w["rests_on"]])}. {E(RESTS_NOTE[w["rests_on"]])}</p>')
         out.append('<p class="note">A claim on the Watch is not a finding, and an unchecked claim is not false.</p>')
         out.append(self.trail(srcs) + '</header>')
         steps = w.get('travelled') or []
@@ -874,7 +883,7 @@ def fresh_cards(g, cards_dir):
 # Every record, the sitemap and the plain text ------------------------------------------------------------------
 GROUPS = [('ideal', 'Ideals'), ('carrier', 'Movements, groups and voices'), ('person', 'Who’s who'), ('vehicle', 'What it runs on'),
           ('funder', 'Funders'), ('lab', 'AI companies'), ('evaluator', 'Evaluators'), ('method', 'Alignment methods'),
-          ('watch', 'The Watch: claims in circulation'), ('fruit', 'Events'), ('offshoot', 'Offshoots'), ('pattern', 'Ancient patterns'),
+          ('watch', 'The Watch: claims and the evidence for each'), ('fruit', 'Events'), ('offshoot', 'Offshoots'), ('pattern', 'Ancient patterns'),
           ('mechanism', 'How it takes hold'), ('text', 'Old texts')]
 
 
@@ -994,7 +1003,7 @@ def full_text(ix, recs):
     held = [r for r in recs if is_gated(ix, 'node' if r[1] == 'node' else r[1], r[2])]
     out = ['# The Ideals Map: every record as text', '',
            '> A public record of what the movements around AI say they serve: who carries each ideal, what has happened, who',
-           '> pays and who evaluates, how each ideal takes hold, what older traditions called it, and claims in circulation.',
+           '> pays and who evaluates, how each ideal takes hold, what older traditions called it, and claims being made.',
            '> A record, not a verdict.', '',
            'How to read it. Each quotation names its speaker and source and says how it was checked: "machine-checked at the',
            'source" (an AI model read the words on the speaker\'s own page), "machine-checked on a relay or coverage", or "not',
@@ -1032,7 +1041,8 @@ def full_text(ix, recs):
                 if x.get('pushback'):
                     out += ['The pushback:'] + [text_quote(w, ix) for w in x['pushback']]
             elif kind == 'watch':
-                out.append(f'{x["claimed_by"]}: “{x["claim"]}” ({x.get("source")}; {STATUS.get(x["status"], x["status"])}). Not a finding.')
+                out.append(f'{x["claimed_by"]}: “{x["claim"]}” ({x.get("source")}; rests on: {RESTS[x["rests_on"]].lower()}; '
+                           f'{STATUS.get(x["status"], x["status"])}). Not a finding.')
             else:
                 p = ix.person_of.get(rid)
                 if p:

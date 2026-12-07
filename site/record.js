@@ -145,7 +145,7 @@
     block('Claims on the Watch', claims.length, claims.slice(0, 3).map(function (w) {
       var b = ui.h('button', 'linkbtn', w.title); b.type = 'button';
       b.addEventListener('click', function () { nav.goWatch(w.id); });
-      return ui.add(ui.h('li'), ui.h('span', 'rec-date', w.date + ' '), b, ui.h('span', 'lane', (ns.watchStatus || {})[w.status] || w.status));
+      return ui.add(ui.h('li'), ui.h('span', 'rec-date', w.date + ' '), b, ui.h('span', 'lane', 'rests on: ' + ns.watchRests(w.rests_on).toLowerCase()), ui.h('span', 'lane', (ns.watchStatus || {})[w.status] || w.status));
     }), null);
     if (!any) return null;
     ui.add(box, cols, ui.h('p', 'note', 'A few lines of each, newest first; the full record follows. A claim on the Watch is not a finding, and a record of money is not a finding about motive.'));

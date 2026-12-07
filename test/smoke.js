@@ -309,31 +309,57 @@ const path = require('path');
     if (await page.locator('#layout').isVisible()) fail('the map still shows under the Watch');
     for (const s of ['#key', '#modebar', '#to-overview']) if (await page.locator(s).isVisible()) fail(`${s} shows in the Watch`);
     if (await page.locator('#tab-watch').getAttribute('aria-pressed') !== 'true') fail('the Watch tab is not pressed');
-    // Data is text, never markup; each claim shows its words, newest first, a thread's claims together where its newest stands.
+    // Data is text, never markup. Claims sit on shelves by what they rest on (record, reporting, testimony, circulation,
+    // in that order); on each shelf, newest first, a thread's claims together where its newest stands.
     if (await page.locator('#the-watch .claim b').count()) fail('Watch data was inserted as markup');
+    const TIERS = ['record', 'reporting', 'testimony', 'circulation'];
+    const shelves = await page.evaluate(() => [...document.querySelectorAll('#the-watch > .w-shelf')].map(e => e.id));
+    const want = TIERS.filter(t => graph_has(t)).map(t => 'shelf-' + t);
+    function graph_has(t) { return graph.watch.some(w => w.rests_on === t); }
+    if (shelves.join() !== want.join()) fail(`the Watch's shelves are ${shelves.join()}, not ${want.join()}`);
+    if (graph_has('circulation') && await page.locator('#shelf-circulation').evaluate(e => e.open)) fail('the circulation shelf is open before anyone asks');
+    await page.evaluate(() => document.querySelectorAll('#the-watch details').forEach(d => { d.open = true; }));
     const said = await page.locator('#the-watch .claim-said q').allTextContents();
-    const sorted = graph.watch.slice().sort((a, b) => String(b.date).localeCompare(String(a.date)) || (a.thread ? 1 : 0) - (b.thread ? 1 : 0) || a.title.localeCompare(b.title));
-    const order = []; sorted.forEach(w => { if (!w.thread) order.push(w); else if (!order.includes(w)) sorted.filter(x => x.thread === w.thread).forEach(x => order.push(x)); });
-    if (said.join('|') !== order.map(w => w.claim).join('|')) fail('a Watch claim does not show its words, or the order is wrong');
+    const order = [];
+    for (const t of TIERS) {
+      const sorted = graph.watch.filter(w => w.rests_on === t).sort((a, b) => String(b.date).localeCompare(String(a.date)) || (a.thread ? 1 : 0) - (b.thread ? 1 : 0) || a.title.localeCompare(b.title));
+      sorted.forEach(w => { if (!w.thread) order.push(w); else if (!order.includes(w)) sorted.filter(x => x.thread === w.thread).forEach(x => order.push(x)); });
+    }
+    if (said.join('|') !== order.map(w => w.claim).join('|')) fail('a Watch claim does not show its words, or is on the wrong shelf or out of order');
     const dates = await page.locator('#the-watch .claim-head time').allTextContents();
     if (dates.length !== graph.watch.length) fail(`the Watch lists ${dates.length} of ${graph.watch.length} claims`);
-    const units = await page.evaluate(() => [...document.querySelectorAll('#the-watch > .claim, #the-watch > .w-thread')].map(u => u.querySelector('.claim-head time').textContent));
-    if (units.join() !== units.slice().sort().reverse().join()) fail('the Watch is not newest first');
+    for (const t of TIERS) {
+      const units = await page.evaluate(t => [...document.querySelectorAll(`#shelf-${t} > .claim, #shelf-${t} > .w-thread`)].map(u => u.querySelector('.claim-head time').textContent), t);
+      if (units.join() !== units.slice().sort().reverse().join()) fail(`the ${t} shelf is not newest first`);
+    }
+    if ((await page.locator('#the-watch .claim-rests').count()) !== graph.watch.length) fail('a Watch claim does not say what it rests on');
     if ((await page.locator('#the-watch .claim-status').count()) !== graph.watch.length) fail('a Watch claim shows no status');
     const cited = graph.watch.filter(w => /"url":"https?:/.test(JSON.stringify(w))).length;
     if ((await page.locator('#the-watch .reread-mark').count()) !== cited) fail('a Watch claim with sources does not say whether a person has re-read them');
     // A thread is folded, with its note, and holds every claim in it; a filter narrows the list and says how many.
     const threads = (graph.meta || {}).watch_threads || {};
+    // A thread split across shelves is folded on each, with its note, and says that more of it sits elsewhere.
+    await page.evaluate(() => { location.hash = '#timeline'; });
+    await page.evaluate(() => { location.hash = '#watch'; });
+    await page.waitForFunction(() => !document.getElementById('the-watch').hidden);
     for (const tid of Object.keys(threads)) {
-      const t = page.locator(`#thread-${tid}`);
-      if (!(await t.count())) { fail(`thread ${tid} is not shown`); continue; }
-      if (await t.evaluate(e => e.open)) fail(`thread ${tid} is open before anyone asks`);
-      if (!(await t.locator('.w-thread-note').textContent()).includes(threads[tid].note)) fail(`thread ${tid} does not show its note`);
-      if ((await t.locator('.claim').count()) !== graph.watch.filter(w => w.thread === tid).length) fail(`thread ${tid} does not hold its claims`);
+      const members = graph.watch.filter(w => w.thread === tid);
+      for (const tier of TIERS.filter(t => members.some(w => w.rests_on === t))) {
+        const t = page.locator(`#thread-${tid}--${tier}`);
+        if (!(await t.count())) { fail(`thread ${tid} is not shown on the ${tier} shelf`); continue; }
+        if (await t.evaluate(e => e.open)) fail(`thread ${tid} is open before anyone asks`);
+        if (!(await t.locator('.w-thread-note').textContent()).includes(threads[tid].note)) fail(`thread ${tid} does not show its note`);
+        if ((await t.locator('.claim').count()) !== members.filter(w => w.rests_on === tier).length) fail(`thread ${tid} does not hold its ${tier} claims`);
+        if ((await t.locator('.w-thread-else').count()) !== (members.some(w => w.rests_on !== tier) ? 1 : 0)) fail(`thread ${tid} on ${tier} does not say where the rest of it is`);
+      }
     }
-    await page.locator('#the-watch .tl-filters select').first().selectOption('not checked');
+    await page.locator('#the-watch .tl-filters select').nth(1).selectOption('not checked');
     const narrowed = await page.locator('#the-watch .claim').count();
     if (narrowed !== graph.watch.filter(w => w.status === 'not checked').length) fail(`filtered to "not checked", the Watch shows ${narrowed} claims`);
+    await page.locator('#the-watch .tl-filters select').nth(1).selectOption('');
+    await page.locator('#the-watch .tl-filters select').first().selectOption('reporting');
+    const rep = await page.locator('#the-watch .claim').count();
+    if (rep !== graph.watch.filter(w => w.rests_on === 'reporting').length) fail(`filtered to "reporting", the Watch shows ${rep} claims`);
     await page.locator('#the-watch .tl-filters select').first().selectOption('');
     // Every claim says how to cite it, and where the map takes replies, how to answer it, with the record filled in.
     if ((await page.locator('#the-watch .claim .cite-line').count()) !== graph.watch.length) fail('a Watch claim has no citation');

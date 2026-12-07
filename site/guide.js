@@ -215,7 +215,7 @@
       var li = ui.h('li', 'tl-item tl-' + r.kind), n = r.n;
       var head = ui.h('p', 'tl-head');
       ui.add(head, ui.h('time', null, r.date),
-        ui.h('span', 'lane', r.kind === 'claim' ? 'claim · ' + ((ns.watchStatus || {})[n.status] || n.status) : n.kind));
+        ui.h('span', 'lane', r.kind === 'claim' ? 'claim · rests on: ' + ns.watchRests(n.rests_on).toLowerCase() + ' · ' + ((ns.watchStatus || {})[n.status] || n.status) : n.kind));
       var title = ui.h('button', 'linkbtn tl-title', r.kind === 'claim' ? n.title : (n.label || n.what));
       title.type = 'button';
       title.addEventListener('click', function () { if (r.kind === 'claim') nav.goWatch(n.id); else nav.goRecord(n.id); });
