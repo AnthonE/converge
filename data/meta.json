@@ -33,6 +33,10 @@
   "huang-talk-2026-11": {
    "title": "Who shaped what was said about Jensen Huang, November 2026",
    "note": "Claims about money and coordination behind what was said about Nvidia's chief executive after, as the SF Standard reported on 9 November 2026, he “admitted Sunday that he became entangled with a woman who U.S. intelligence agencies say was feeding information to the Chinese government.” Claims from both directions are here: that the critical coverage was coordinated by people funded from the AI-safety side, and that fake accounts and paid influencers spoke for him and for Nvidia. Their place together implies no link between them, and none is a finding about the reporting on him or about him."
+  },
+  "crypto-findings-2026-12": {
+   "title": "AI findings on cryptography, late November and early December 2026",
+   "note": "Anthropic’s published lattice papers and the review of them, the US government’s statement after AI companies disclosed findings on cryptography, and a claim about OpenAI that circulated the same week. Neither statement says whether the findings it describes are the ones in Anthropic’s papers, and their place together implies no link beyond what each record shows."
   }
  },
  "site_url": "https://converge-olive-theta.vercel.app",
