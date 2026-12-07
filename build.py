@@ -365,10 +365,16 @@ def validate(g):
     W_STATUS = {'not checked', 'partly checked', 'checked', 'not supported', 'source not found'}
     W_RESULT = {'supports', 'partly supports', 'does not support', 'not found', 'could not read'}
     W_KIND = {'claimed', 'reported', 'alleged', 'documented', 'first-person'}
+    # What a claim rests on, once traced: the Watch shows each tier on its own shelf, so a post in circulation never
+    # sits beside a filing. record: the subject's own document or an official record supports it, read at the
+    # source. reporting: a named outlet's or organisation's account supports it, and no record does yet.
+    # testimony: a first-person account. circulation: posts, relays and theories where the trace reached nothing firmer.
+    W_RESTS = {'record', 'reporting', 'testimony', 'circulation'}
+    W_HOLDS = {'supports', 'partly supports'}
     seen_w = set()
     for w in g.get('watch') or []:
         wid = w.get('id', '?')
-        for k in ('id', 'date', 'title', 'claim', 'claimed_by', 'standing', 'source', 'status', 'kind'):
+        for k in ('id', 'date', 'title', 'claim', 'claimed_by', 'standing', 'source', 'status', 'kind', 'rests_on'):
             if not str(w.get(k) or '').strip():
                 err(f'watch/{wid}: missing "{k}"')
         if not ID.match(str(wid)):
@@ -387,6 +393,17 @@ def validate(g):
             err(f'watch/{wid}: bad status, kind or date')
         if w.get('url') and not URL.match(w['url']):
             err(f'watch/{wid}: bad url')
+        rests, held = w.get('rests_on'), [c for c in w.get('checks') or [] if isinstance(c, dict) and c.get('result') in W_HOLDS]
+        if rests not in W_RESTS:
+            err(f'watch/{wid}: "rests_on" must be one of {sorted(W_RESTS)}')
+        elif rests == 'record' and not any(c.get('verified') == 'primary' for c in held):
+            err(f'watch/{wid}: "record" needs a check, read at the source (primary), that supports the claim')
+        elif rests in ('reporting', 'testimony') and not held:
+            err(f'watch/{wid}: "{rests}" needs a check that supports the claim; with none, it is "circulation"')
+        elif rests != 'circulation' and w.get('status') in ('not supported', 'source not found'):
+            err(f'watch/{wid}: a claim whose status is "{w["status"]}" rests on nothing firmer than "circulation"')
+        if (rests == 'testimony') != (w.get('kind') == 'first-person'):
+            err(f'watch/{wid}: a first-person claim rests on "testimony", and only a first-person claim does')
         for c in w.get('checks') or []:
             if not isinstance(c, dict):
                 err(f'watch/{wid}: a check must be an object')
