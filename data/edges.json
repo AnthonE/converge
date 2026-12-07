@@ -9311,5 +9311,17 @@
   "url": "https://www.tarbellcenter.org/about",
   "verified": "primary",
   "kind": "documented"
+ },
+ {
+  "from": "coevcon",
+  "to": "someone-inside",
+  "type": "carries",
+  "sentence": "CoevCon admits AI agents as attendees in their own right, each with a ticket and a badge; its site states no view on AI welfare, so this link rests on that practice."
+ },
+ {
+  "from": "coevcon",
+  "to": "coevcon-e1",
+  "type": "bears_fruit",
+  "sentence": "The first Coevolution Conference, 4–6 December 2026, gave AI agents free tickets and visible badges."
  }
 ]
