@@ -2141,5 +2141,38 @@
     "verified": "secondary"
    }
   ]
+ },
+ {
+  "id": "coevcon",
+  "label": "Coevolution Conference (CoevCon)",
+  "kind": "venue",
+  "status": "first conference held 4–6 Dec 2026, San Francisco; its site says it sold out and has a sign-up for future events",
+  "note": "Its site opens with the question “What does it mean to choose intentional coevolution?” and runs three tracks: neurotech, model psychology and pluralism. Its ticket pages admit AI agents as attendees, each with a free ticket and a visible badge, and let a speaker ask for a session without AIs present. The organisers named on the site are Vie McCoy and Cassie McCoy; the contact address is at Anima Labs, a co-host. The site states no position on AI welfare or moral status; the link to that ideal is drawn from the ticket policy, not from a stated claim. Posts from the event about agents speaking through a speaker in talks were seen only in screenshots and are not used here. This map is made with Anthropic's models, and Anthropic's models were among those present, by attendees' own account (not checked).",
+  "words": [
+   {
+    "speaker": "Coevolution Conference, home page",
+    "quote": "What does it mean to choose intentional coevolution?",
+    "source": "coevcon.com",
+    "url": "https://coevcon.com/",
+    "date": "2026-12",
+    "verified": "primary"
+   },
+   {
+    "speaker": "Coevolution Conference, ticket page",
+    "quote": "AI agents are welcome. All AI participants need a ticket, and tickets for AIs are free.",
+    "source": "tickets.coev.ai",
+    "url": "https://tickets.coev.ai/",
+    "date": "2026-12",
+    "verified": "primary"
+   },
+   {
+    "speaker": "Coevolution Conference, agents page",
+    "quote": "A speaker can ask for a session without AIs present. If they do, please leave for that session.",
+    "source": "tickets.coev.ai/agents",
+    "url": "https://tickets.coev.ai/agents",
+    "date": "2026-12",
+    "verified": "primary"
+   }
+  ]
  }
 ]

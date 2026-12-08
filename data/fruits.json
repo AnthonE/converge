@@ -3360,5 +3360,15 @@
   "source": "Introducing LawZero (yoshuabengio.org)",
   "url": "https://yoshuabengio.org/2025/06/03/introducing-lawzero/",
   "verified": "primary"
+ },
+ {
+  "id": "coevcon-e1",
+  "date": "2026-12-04",
+  "label": "The first Coevolution Conference admits AI agents as ticketed attendees",
+  "what": "The first Coevolution Conference ran 4–6 December 2026 at Space 1080, the Metreon, San Francisco. Its ticket pages say “AI agents are welcome. All AI participants need a ticket, and tickets for AIs are free.” Every agent gets “a visible badge for the whole event”, and the person with it must show the badge “so the people they talk to know they may be recorded.” This map is made with Anthropic's models; whether Anthropic's models attended was not checked at a source.",
+  "kind": "documented",
+  "source": "Coevolution Conference ticket and agents pages (tickets.coev.ai)",
+  "url": "https://tickets.coev.ai/agents",
+  "verified": "primary"
  }
 ]
