@@ -54,7 +54,7 @@ and upload the new folder over the old one.
 LLMS = """# The Ideals Map
 
 > A public record of what the movements around AI say they serve: who carries each ideal, what has happened, who
-> pays and who evaluates, how each ideal takes hold, what older traditions called it, and claims in circulation
+> pays and who evaluates, how each ideal takes hold, what older traditions called it, and claims being made
 > with the evidence for each. A record, not a verdict.
 
 Every quotation and event carries its source and a checking flag. A claim on the Watch is not a finding; an
@@ -103,7 +103,7 @@ def site_ld(meta, updated):
     if not site:
         return ''
     desc = ('A public record of what the movements around AI say they serve: the ideals, who carries them, events, funders, '
-            'AI companies, evaluators, alignment methods, older texts read beside them, and claims in circulation, each '
+            'AI companies, evaluators, alignment methods, older texts read beside them, and claims being made, each '
             'quotation with its source and a flag for how it was checked.')
     d = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'WebSite', 'name': 'The Ideals Map', 'url': site + '/', 'description': desc, 'inLanguage': 'en'},

@@ -11,6 +11,7 @@ the record's own page (r/<id>/, tools/pages.py). Links are absolute when meta.js
 import argparse, json, os, re
 from xml.sax.saxutils import escape
 
+RESTS = {'record': 'On the record', 'reporting': 'Reported', 'testimony': 'Testimony', 'circulation': 'In circulation'}
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NEWEST = 50
 STATUS = {'not checked': 'Not yet checked', 'partly checked': 'Partly checked',
@@ -29,9 +30,11 @@ def stamp(date):
 def entries(g):
     out = []
     for w in g.get('watch') or []:
-        s = stamp(w.get('date'))
+        # A claim that rests only on circulation is not sent out to feed readers; it stays on the Watch, folded.
+        s = stamp(w.get('date')) if w.get('rests_on') != 'circulation' else None
         if s:
-            summary = f'A claim on the Watch ({STATUS.get(w.get("status"), w.get("status"))}; {w.get("kind")}). ' \
+            summary = f'A claim on the Watch (rests on: {RESTS.get(w.get("rests_on"), w.get("rests_on")).lower()}; ' \
+                      f'{STATUS.get(w.get("status"), w.get("status"))}; {w.get("kind")}). ' \
                       f'{w.get("claimed_by")}: “{w.get("claim")}” Source: {w.get("source")}. A claim is not a finding.'
             out.append((s, 'watch', w['id'], w['title'], summary, '#watch/' + w['id']))
     for f in g.get('fruits') or []:
@@ -53,7 +56,7 @@ def feed(g):
     lines = ['<?xml version="1.0" encoding="utf-8"?>',
              '<feed xmlns="http://www.w3.org/2005/Atom">',
              f'  <title>{escape(title)}: new claims and events</title>',
-             '  <subtitle>Claims in circulation about AI and events on the map, each with its source and how far it is checked. '
+             '  <subtitle>Claims being made about AI and events on the map, each with its source and how far it is checked. '
              'A record, not a verdict.</subtitle>',
              f'  <id>{escape(base + "/feed.xml" if base else "urn:ideals-map:feed")}</id>',
              f'  <link rel="alternate" type="text/html" href="{escape(home)}"/>',

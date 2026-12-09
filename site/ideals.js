@@ -135,7 +135,7 @@
       b.addEventListener('click', function () { if (it.w) nav.goWatch(x.id); else nav.goRecord(x.id); });
       /* One quiet line of when and how it stands, then the title. */
       var mark = it.w ? (ns.rereadMark ? ns.rereadMark(ui, ix, x) : null) : ui.badge(x.verified, x.url);
-      var meta = [it.date].concat(it.w ? ['claim on the Watch', (ns.watchStatus || {})[x.status] || x.status] : [x.kind]);
+      var meta = [it.date].concat(it.w ? ['claim on the Watch', 'rests on: ' + ns.watchRests(x.rests_on).toLowerCase(), (ns.watchStatus || {})[x.status] || x.status] : [x.kind]);
       if (mark) meta.push(mark.textContent);
       ui.add(li, ui.h('span', 'newest-meta', meta.join(' · ')), b);
       ui.add(ul, li);

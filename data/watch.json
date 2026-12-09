@@ -10,7 +10,7 @@
   "source": "The Midas Project, “Who paid right-wing influencers to promote Nvidia chip sales to China?”, 16 Nov 2026",
   "url": "https://themidasproject.com/articles/nvidia-urban-legend-influencer-campaigns",
   "kind": "reported",
-  "status": "not checked",
+  "status": "not checked", "rests_on": "reporting",
   "why": "It names two AI-industry groups as beneficiaries, one of them tied to a super PAC on this map, in the same weeks as the claims about funded journalism.",
   "checks": [
    {
@@ -68,7 +68,7 @@
   "source": "The Midas Project, 10 Nov 2026",
   "url": "https://themidasproject.com/articles/hundreds-of-fake-accounts-defended-jensen-huang-and-attacked-lawmakers-over-chip-exports",
   "kind": "reported",
-  "status": "not checked",
+  "status": "not checked", "rests_on": "reporting",
   "why": "It is the other direction of the thread's question: money and coordination behind voices that spoke for Huang and for Nvidia.",
   "checks": [
    {
@@ -128,7 +128,7 @@
   "claim": "Holy shit man, this is an insanely coordinated campaign. This is way worse than what I expected to learn",
   "source": "post on X, read on a screenshot given to this project",
   "kind": "claimed",
-  "status": "partly checked",
+  "status": "partly checked", "rests_on": "circulation",
   "why": "It joins a funding record that can be checked at its source (the Tarbell Center's donors, fellows and grants) to an inference of coordination, and the step between the two can be read.",
   "checks": [
    {
@@ -301,7 +301,7 @@
   "source": "Washington Free Beacon, 16 Nov 2026",
   "url": "https://freebeacon.com/america/horrifying-meet-the-anthropic-researcher-behind-silicon-valleys-consensual-non-consent-orgies/",
   "kind": "reported",
-  "status": "partly checked",
+  "status": "partly checked", "rests_on": "reporting",
   "checks": [
    {
     "what": "Business filing: the 17 Aug 2023 statement of information for Red Means No LLC lists three managers, one of them the Anthropic employee named in the article.",
@@ -779,7 +779,7 @@
   "claim": "BREAKING: Google says “the era of autonomous attacks has arrived.”",
   "source": "X post, 17 Nov 2026 (seen in a screenshot)",
   "kind": "reported",
-  "status": "partly checked",
+  "status": "partly checked", "rests_on": "record",
   "checks": [
    {
     "what": "The report says GTIG identified attackers using a framework to “fully automate vulnerability discovery and exploitation without a human in the loop for the first time” (one exposed staging server; a human still supplied the keys and ran what it calls a “pilot”). Separately it says adoption of agentic pentesting frameworks “represents a paradigm shift towards intrusions occurring at machine speed”, and forecasts “reduced human involvement”.",
@@ -817,7 +817,7 @@
   "claim": "TOP AI MODELS IDENTIFY CIVILIANS AS MILITARY TARGETS IN TESTS",
   "source": "X post, 17 Nov 2026 (seen in a screenshot)",
   "kind": "reported",
-  "status": "checked",
+  "status": "checked", "rests_on": "record",
   "checks": [
    {
     "what": "The study: “In drone imagery, models often targeted civilians, ambulances, and surrendering or incapacitated soldiers.” In satellite scenes of Minab, Iran, Claude Opus 5.5 picked the school in 69% of trials without game framing and 72% with it, the highest of the models shown; OpenAI's models picked it in 0%. A section is headed “Anthropic models' compliance with targeting is increasing”. The labs were told on 1 Nov, two weeks before publication.",
@@ -872,7 +872,7 @@
   "claim": "BREAKING: OpenAI announces partnership with NATO to protect allied cyber networks using advanced AI models.",
   "source": "X post, 17 Nov 2026 (seen in a screenshot)",
   "kind": "reported",
-  "status": "partly checked",
+  "status": "partly checked", "rests_on": "reporting",
   "checks": [
    {
     "what": "OpenAI's own announcement.",
@@ -899,7 +899,7 @@
   "claim": "JUST IN: Charles Schwab is down",
   "source": "X post, 17 Nov 2026 (seen in a screenshot)",
   "kind": "reported",
-  "status": "partly checked",
+  "status": "partly checked", "rests_on": "reporting",
   "checks": [
    {
     "what": "A wire reported user outage reports, then a headline that Schwab called it a “brief webpage loading issue”, resolved.",
@@ -923,7 +923,7 @@
   "claim": "An outage hits the NSA's highly classified internal communications network.",
   "source": "X post, 17 Nov 2026 (seen in a screenshot)",
   "kind": "reported",
-  "status": "partly checked",
+  "status": "partly checked", "rests_on": "reporting",
   "checks": [
    {
     "what": "CNN first reported, from six people familiar, that NSANet, the agency’s classified internal network, was down, with no evidence of a cyberattack; arrivals at Fort Meade were staggered. Other outlets describe it as “intermittent”.",
@@ -991,7 +991,7 @@
   "claim": "JUST IN: President Trump declares he's not concerned about the recent string of major outages — “It's life.”",
   "source": "X post, 17 Nov 2026 (seen in a screenshot)",
   "kind": "reported",
-  "status": "checked",
+  "status": "checked", "rests_on": "reporting",
   "checks": [
    {
     "what": "Asked “Are you concerned about all these outages — Microsoft, United, Chase Bank?”, he said “It's life.” and “It's fine”. “The recent string of major outages” is the relay's phrase, not his.",
@@ -1015,7 +1015,7 @@
   "claim": "NOW - Senator Josh Hawley says that if all the recent outages are “all a coincidence, it's like the greatest coincidence in the history of the world.”",
   "source": "X post, 17 Nov 2026 (seen in a screenshot)",
   "kind": "reported",
-  "status": "partly checked",
+  "status": "partly checked", "rests_on": "reporting",
   "checks": [
    {
     "what": "A video clip relayed on X has “it's like the greatest coincidence in the history of the world”; the post with it says he called for a full Senate briefing: “I think we ought to be briefed thoroughly on what is actually happening here.” TMZ's quotes (“You can't tell me it's a coincidence,” “Maybe I'm wrong. I hope I'm wrong.”) were seen only as relayed by another site.",
@@ -1051,7 +1051,7 @@
   "source": "X post, 17 May 2024 (read on screenshots given to this project; X did not load when this was checked)",
   "url": "https://x.com/soniajoseph_/status/1791604177581310234",
   "kind": "first-person",
-  "status": "partly checked",
+  "status": "partly checked", "rests_on": "testimony",
   "checks": [
    {
     "what": "The post opens “To the journalists contacting me about the AGI consensual non-consensual (cnc) sex parties” and says, among other things, that the parties and heavy LSD use “create a climate that can be very bad for female AI researchers”, “a coercive climate that normalizes recklessness and crossing boundaries”, and that she once had “three OpenAI and Anthropic researchers debate whether I was mentally ill on a Google document”.",
@@ -1087,7 +1087,7 @@
   "source": "‘My Experience with Leverage Research’, Medium, 12 Oct 2021 (read through the author's own Medium feed)",
   "url": "https://medium.com/@zoecurzi/my-experience-with-leverage-research-17e96a8e540b",
   "kind": "first-person",
-  "status": "partly checked",
+  "status": "partly checked", "rests_on": "testimony",
   "checks": [
    {
     "what": "The essay describes an exit agreement “not to talk badly about Leverage”, “2–6hr long group debugging sessions” to articulate a “demon”, “months of near constant terror at being mentally invaded”, and a plan in which members “genuinely thought we were going to take over the US government.” She limits the weirder accounts to “like 15–20 people”.",
@@ -1166,7 +1166,7 @@
   "source": "Bloomberg, 10 Nov 2026 (paywalled; the wording as its reporter posted it)",
   "url": "https://www.bloomberg.com/news/articles/2026-11-10/more-suicides-at-spy-cyber-agencies-scrutinized-by-congress",
   "kind": "reported",
-  "status": "partly checked",
+  "status": "partly checked", "rests_on": "reporting",
   "checks": [
    {
     "what": "The first cluster: five people supporting Cyber Command and the NSA “died by suicide over the course of five weeks in June and July”, at Fort Meade, Maryland. One death is confirmed in state autopsy records; at least one is under military investigation.",
@@ -1248,7 +1248,7 @@
   "source": "Form S-1/A, Amendment No. 3, filed 17 Nov 2026",
   "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074338/anthropicpbc-sx1ax3.htm",
   "kind": "documented",
-  "status": "checked",
+  "status": "checked", "rests_on": "record",
   "checks": [
    {
     "what": "The filing: “It is currently estimated that the initial public offering price per share will be between $70.00 and $78.00. We have been approved to list our Class A common stock on the Nasdaq Global Select Market under the symbol \"ANT.\"” The company sells 801,351,354 shares and selling stockholders 23,648,646. It gives no date. Filings: S-1 on 26 Oct, amendments on 2, 10 and 17 Nov; declared effective on 18 Nov; final prospectus on 19 Nov (next check).",
@@ -1305,7 +1305,7 @@
   "source": "The MisAnthropic Statement, published 18 Nov 2026, 17:17 UTC (the page's own timestamp)",
   "url": "https://misanthropicstatement.com/",
   "kind": "alleged",
-  "status": "partly checked",
+  "status": "partly checked", "rests_on": "reporting",
   "why": "A public charge against a company on this map, by named public figures, made on the day of its share offering. The map records the charge and checks its specifics against the sources; it does not rule on whether the company is safe.",
   "checks": [
    {
@@ -1406,7 +1406,7 @@
   "source": "The New Yorker, 16 Nov 2026 (headline and subheading, joined here by a period; read on a screenshot of the page)",
   "url": "https://www.newyorker.com/magazine/2026/11/23/the-buddhist-ai-sect-that-wants-to-take-over-silicon-valley",
   "kind": "reported",
-  "status": "partly checked",
+  "status": "partly checked", "rests_on": "reporting",
   "why": "A monastery that says it is “designing a religion capable of correctly guiding AI systems”, reported on by a national magazine, with the monastery's public reply beside it.",
   "checks": [
    {
@@ -1499,7 +1499,7 @@
   "source": "Anthropic, “Four papers on lattices: a Lean 4 formalization” (README of the lattices folder in its formal-math repository)",
   "url": "https://github.com/anthropics/formal-math/tree/main/lattices",
   "kind": "documented",
-  "status": "partly checked",
+  "status": "partly checked", "rests_on": "record",
   "why": "A developer reports that its own model found new attacks on the mathematics behind ML-KEM and ML-DSA, the post-quantum standards that organisations are being asked to move to.",
   "checks": [
    {
@@ -1557,7 +1557,7 @@
   "source": "CISA, “Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities”, 2 Dec 2026",
   "url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities",
   "kind": "documented",
-  "status": "partly checked",
+  "status": "partly checked", "rests_on": "record",
   "why": "A government statement that private AI findings affect cryptography in use, without naming the findings or the companies that made them.",
   "checks": [
    {
@@ -1627,7 +1627,7 @@
   "claim": "**OPENAI DISCLOSES P=BQP TO INTELLIGENCE COMMUNITY, SOURCES",
   "source": "his post on X, 4 Dec 2026, read on a screenshot given to this project",
   "kind": "claimed",
-  "status": "partly checked",
+  "status": "partly checked", "rests_on": "circulation",
   "why": "It circulated widely on the day the government’s statement was being reported, and it names a result in complexity theory that, if true, would let ordinary computers break the cryptography that quantum computers are expected to break.",
   "checks": [
    {

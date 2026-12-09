@@ -160,14 +160,15 @@ json.dump([{'id': 'claim-1', 'date': '2026-01-02', 'title': 'A <b>sample</b> cla
                            'url': 'https://example.org/claim', 'verified': 'primary', 'cites': 'filings', 'changed': '“Many” becomes “some”, hedged.'},
                           {'date': '2026-01-03', 'who': 'Second <i>Outlet</i>', 'said': 'A disproportionate number have been.', 'source': 'Second Outlet',
                            'cites': 'Sample Outlet', 'changed': 'The hedge is dropped.', 'scores': {'hedges': 0, 'attribution': 3, 'label': None}}],
-            'travelled_summary': 'A sample summary of the scores.'},
+            'travelled_summary': 'A sample summary of the scores.', 'rests_on': 'reporting'},
            {'id': 'claim-2', 'date': '2026-01-05', 'title': 'A second sample claim', 'claimed_by': 'Sample Account', 'standing': 'A sample account.', 'claim': 'Something else.',
-            'source': 'Sample Account, 5 Jan 2026', 'kind': 'claimed', 'status': 'not checked'},
-           # Two claims in one thread: shown together, folded, under the thread's note.
+            'source': 'Sample Account, 5 Jan 2026', 'kind': 'claimed', 'status': 'not checked', 'rests_on': 'circulation'},
+           # Two claims in one thread, resting on different things: each sits on its own shelf, folded under the thread's note there.
            {'id': 'claim-3', 'date': '2026-01-04', 'title': 'A threaded sample claim', 'claimed_by': 'Sample Relay', 'standing': 'A sample relay.', 'claim': 'A third thing.',
-            'source': 'Sample Relay, 4 Jan 2026', 'kind': 'reported', 'status': 'checked', 'thread': 'sample-thread'},
+            'source': 'Sample Relay, 4 Jan 2026', 'kind': 'reported', 'status': 'checked', 'thread': 'sample-thread', 'rests_on': 'circulation'},
            {'id': 'claim-4', 'date': '2026-01-03', 'title': 'Another threaded sample claim', 'claimed_by': 'Sample Relay', 'standing': 'A sample relay.', 'claim': 'A fourth thing.',
-            'source': 'Sample Relay, 3 Jan 2026', 'kind': 'reported', 'status': 'partly checked', 'thread': 'sample-thread'}], open(os.path.join(OUT, 'watch.json'), 'w'))
+            'source': 'Sample Relay, 3 Jan 2026', 'kind': 'reported', 'status': 'partly checked', 'thread': 'sample-thread', 'rests_on': 'reporting',
+            'checks': [{'what': 'A threaded check.', 'result': 'supports', 'source': 'Sample Outlet', 'verified': 'secondary'}]}], open(os.path.join(OUT, 'watch.json'), 'w'))
 json.dump({'title': 'The Ideals Map (fixture)', 'note': 'Synthetic test data.', 'disclosure': 'Synthetic fixture: no ties.',
            'made_with': 'Synthetic fixture, made by a script.', 'nolink_hosts': ['example.net'],
            'contribute': 'https://github.com/example/ideals-map/issues/new/choose', 'site_url': 'https://example.org/map/',

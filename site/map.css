@@ -613,3 +613,17 @@ button.badge-reread::before, .badge-mark.badge-reread::before { margin: 0 0.5em 
   .name-row::after { content: ''; flex: 0 0 28px; }
 }
 @media (prefers-reduced-motion: reduce) { .bar { transition: none; } }
+/* The Watch's shelves: what each claim rests on. Circulation is folded and set apart. */
+.w-shelf { margin: 22px 0 8px; }
+.w-shelf-head { border-top: 2px solid var(--ink-2); padding-top: 8px; }
+.w-shelf-t { margin: 0; font-size: 18px; }
+.w-shelf-note { margin: 4px 0 8px; font-size: 14px; color: var(--ink-2); max-width: 820px; }
+details.w-shelf > summary { cursor: pointer; list-style: none; }
+details.w-shelf > summary::-webkit-details-marker { display: none; }
+details.w-shelf > summary .w-shelf-t::before { content: '▸ '; }
+details.w-shelf[open] > summary .w-shelf-t::before { content: '▾ '; }
+.shelf-circulation .w-shelf-head { border-top-style: dashed; }
+.claim-rests { font-size: 12px; font-weight: 650; border-radius: 10px; padding: 0 8px; border: 1px solid var(--border); }
+.rests-circulation { border-style: dashed; }
+.w-thread-else { font-size: 13px; color: var(--ink-2); font-style: italic; }
+.claim-rests-note { font-size: 14px; color: var(--ink-2); max-width: 820px; }

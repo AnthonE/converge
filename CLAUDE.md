@@ -2,7 +2,7 @@
 
 A public record of what the movements around AI say they serve: who carries each ideal, what it runs on, what has
 happened, who pays and who evaluates, how each ideal takes hold, what the ancient texts already called it, and the
-Watch, a timeline of claims in circulation and the evidence for each. `README.md` has the layout and the commands.
+Watch, a timeline of claims being made and the evidence for each. `README.md` has the layout and the commands.
 
 ## The rule above the others: a record, not a verdict
 
@@ -35,6 +35,9 @@ attributed. An unchecked claim is not false, and a claim on the Watch is not a f
 - Where a claim has been passed along, trace it under `travelled`: each step's exact words and what it gives as its
   source, oldest first, and what changed from the step before (a hedge dropped, a number added). Say what changed;
   do not say who is right. Anonymous posts can be a step, by role, unlinked; never use one as evidence.
+- Every Watch entry says what it `rests_on` once traced: `record`, `reporting`, `testimony` or `circulation` (README,
+  "A Watch entry"). Set it from what the checks reached, never from how strong the claim sounds or who would like it
+  true; when unsure, take the lower tier. A shelf says what the sources are, not whether the claim is true.
 - A tradition's text beside a movement is this project's reading, labelled as such. It never proves anything about
   the movement, and nothing here says any text foretold anyone.
 

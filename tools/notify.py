@@ -58,7 +58,7 @@ def main():
         holds = ', '.join(s for s in [plural(q, 'quoted passage') if q else '', plural(ev, 'event') if ev else '',
                                       plural(money, 'record') + ' of money, hosting or evaluation' if money else ''] if s)
         holds = holds or 'what the map records about it'
-        watch = (f'Its Watch, a list of claims in circulation, has {plural(len(claims), "claim")} that touch you, each '
+        watch = (f'Its Watch, a list of claims being made, has {plural(len(claims), "claim")} that touch you, each '
                  'with what has and has not been checked; a claim on the Watch is not a finding. ') if claims else ''
         url = f'{site}/r/{rid}/' if site else f'r/{rid}/'
         note = NOTE.format(name=title, url=url, holds=holds, watch=watch, reply=w.reply_url(rid, title, 'reply.yml'),

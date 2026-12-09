@@ -14,7 +14,17 @@
     'supports': 'supports', 'partly supports': 'partly supports', 'does not support': 'does not support',
     'not found': 'not found', 'could not read': 'could not be read'
   };
+  /* What a claim rests on, once traced. Each has its own shelf, strongest first, so a post in circulation never sits
+     beside a filing; circulation comes last and folded. build.py checks that each claim's checks bear its tier out. */
+  var RESTS = {
+    'record': ['On the record', 'The subject’s own document or an official record supports the claim, read at the source: a filing, a published study, a government statement.'],
+    'reporting': ['Reported', 'A named outlet’s or organisation’s account supports the claim; no record does yet. Who reported it, and how they stand to the matter, is on each claim.'],
+    'testimony': ['Testimony', 'A first-person account: what the speaker says they saw or lived. It is their account, with any replies beside it.'],
+    'circulation': ['In circulation', 'Posts, relays and theories. Tracing them reached nothing firmer than the posts themselves. They are here so you can see what is being said, not because anything supports it.']
+  };
+  var TIERS = Object.keys(RESTS);
   ns.watchStatus = STATUS;
+  ns.watchRests = function (k) { return (RESTS[k] || [k])[0]; };
   ns.rereadMark = function (ui, ix, w) { return rereadMark(ui, ix, w); };
   ns.hasWatch = function (ix) { return (ix.g.watch || []).length > 0; };
 
@@ -84,7 +94,8 @@
     var art = ui.h('article', 'claim');
     art.id = 'watch-' + w.id;
     var head = ui.h('header', 'claim-head');
-    ui.add(head, ui.h('time', null, w.date), ui.h('span', 'claim-status status-' + w.status.replace(/ /g, '-'), STATUS[w.status] || w.status),
+    ui.add(head, ui.h('time', null, w.date), ui.h('span', 'claim-rests rests-' + w.rests_on, ns.watchRests(w.rests_on)),
+      ui.h('span', 'claim-status status-' + w.status.replace(/ /g, '-'), STATUS[w.status] || w.status),
       ui.h('span', 'lane', w.kind), rereadMark(ui, ix, w));
     ui.add(art, head, ui.h('h3', null, w.title));
     var said = ui.h('p', 'claim-said');
@@ -170,55 +181,83 @@
     return s;
   }
 
-  /* The whole Watch, newest first. Claims in one thread are shown together, folded, under a note that says why
-     they are here; a filter narrows by status or by the name on the map a claim touches. */
+  /* The whole Watch, on shelves by what each claim rests on, newest first on each. Claims in one thread on one shelf are
+     shown together, folded, under a note that says why they are here; a filter narrows by what a claim rests on, its
+     status or the name on the map it touches. */
   ns.renderWatch = function (box, ix, ui, onNode, filter, focusId) {
     while (box.firstChild) box.removeChild(box.firstChild);
-    filter = filter || { status: '', on: '' };
+    filter = filter || { rests: '', status: '', on: '' };
     var m = ix.g.meta || {}, threads = m.watch_threads || {}, all = ix.g.watch || [];
     var intro = ui.h('div', 'watch-intro');
     ui.add(intro, ui.h('h2', null, 'The Watch'),
-      ui.h('p', null, 'Claims in circulation about AI, the people building it and the events around them, each dated, with who is speaking and what has been checked so far. This is a timeline of claims and evidence, not a verdict. A claim here is not a finding, and an unchecked claim is not false. Follow the sources and come to your own conclusion.'),
+      ui.h('p', null, 'Claims being made about AI, the people building it and the events around them, each dated, with who is speaking and what has been checked so far. This is a timeline of claims and evidence, not a verdict. A claim here is not a finding, and an unchecked claim is not false. Follow the sources and come to your own conclusion.'),
       ui.h('p', 'note', 'Being on the Watch does not put a claim on the map: it joins the map’s records only once its sources are checked. People who are not public figures are not named. ' + (m.made_with || '')));
     if (!document.getElementById('graph-data')) {
       var a = ui.h('a', 'src', 'a feed of new claims and events'); a.href = 'feed.xml';
       ui.add(intro, ui.add(ui.h('p', 'note'), ui.h('span', null, 'To hear of new entries, follow '), a, ui.h('span', null, ' in any feed reader.')));
     }
 
+    var byRests = count(all, function (w) { return w.rests_on; });
     var byStatus = count(all, function (w) { return w.status; });
     var byOn = count(all, function (w) { return (w.touches || []).filter(function (id) { return ix.byId[id]; }); });
-    function again() { ns.renderWatch(box, ix, ui, onNode, { status: st.value, on: on.value }); }
+    function again() { ns.renderWatch(box, ix, ui, onNode, { rests: rs.value, status: st.value, on: on.value }); }
+    var rs = select(ui, 'Rests on', 'Rests on anything', TIERS.filter(function (k) { return byRests[k]; }).map(function (k) {
+      return [k, 'Rests on: ' + RESTS[k][0] + ' (' + byRests[k] + ')']; }), filter.rests, again);
     var st = select(ui, 'Status', 'Every status', Object.keys(STATUS).filter(function (k) { return byStatus[k]; }).map(function (k) {
       return [k, STATUS[k] + ' (' + byStatus[k] + ')']; }), filter.status, again);
     var on = select(ui, 'On the map', 'Every claim', Object.keys(byOn).sort(function (x, y) { return byOn[y] - byOn[x]; }).map(function (k) {
       return [k, 'Touches ' + (ix.byId[k].label || ix.byId[k].ref) + ' (' + byOn[k] + ')']; }), filter.on, again);
     var shown = all.filter(function (w) {
-      return (!filter.status || w.status === filter.status) && (!filter.on || (w.touches || []).indexOf(filter.on) >= 0);
+      return (!filter.rests || w.rests_on === filter.rests) && (!filter.status || w.status === filter.status) &&
+        (!filter.on || (w.touches || []).indexOf(filter.on) >= 0);
     }).sort(function (x, y) {
       /* Newest first; on the same day a single claim comes before a thread, then by title. */
       return String(y.date).localeCompare(String(x.date)) || (x.thread ? 1 : 0) - (y.thread ? 1 : 0) || x.title.localeCompare(y.title);
     });
-    ui.add(intro, ui.add(ui.h('div', 'tl-filters'), st, on, ui.h('span', 'note', shown.length + ' of ' + all.length + ' shown')));
+    ui.add(intro, ui.h('p', 'note', 'Each claim sits on a shelf for what it rests on once traced: on the record, reported, testimony, or only in circulation. The shelf says what the sources are, not whether the claim is true; how far each claim is checked is marked on it.'));
+    ui.add(intro, ui.add(ui.h('div', 'tl-filters'), rs, st, on, ui.h('span', 'note', shown.length + ' of ' + all.length + ' shown')));
     ui.add(box, intro);
 
-    var done = {};
-    shown.forEach(function (w) {
-      var t = w.thread && threads[w.thread];
-      if (!t) { ui.add(box, item(ui, w, ix, onNode)); return; }
-      if (done[w.thread]) return;
-      done[w.thread] = true;
-      var members = shown.filter(function (x) { return x.thread === w.thread; });
-      var sec = ui.h('details', 'w-thread');
-      sec.id = 'thread-' + w.thread;
-      if (focusId && members.some(function (x) { return x.id === focusId; })) sec.open = true;
-      var sum = ui.h('summary');
-      var st2 = count(members, function (x) { return STATUS[x.status] || x.status; });
-      ui.add(sum, ui.h('span', 'w-thread-k', 'A thread of ' + members.length + (members.length === 1 ? ' claim' : ' claims')),
-        ui.h('span', 'w-thread-t', t.title), ui.h('time', null, members[members.length - 1].date + (members.length > 1 && members[0].date !== members[members.length - 1].date ? ' to ' + members[0].date : '')),
-        ui.h('span', 'w-thread-s', Object.keys(st2).map(function (k) { return k + ': ' + st2[k]; }).join(' · ')));
-      ui.add(sec, sum, ui.h('p', 'w-thread-note', t.note));
-      members.forEach(function (x) { ui.add(sec, item(ui, x, ix, onNode)); });
-      ui.add(box, sec);
+    TIERS.forEach(function (tier) {
+      var list = shown.filter(function (w) { return w.rests_on === tier; });
+      if (!list.length) return;
+      var head = ui.h('header', 'w-shelf-head');
+      ui.add(head, ui.h('h3', 'w-shelf-t', RESTS[tier][0] + ' (' + list.length + ')'), ui.h('p', 'w-shelf-note', RESTS[tier][1]));
+      /* Circulation is folded until asked for, so it is never the first thing read or shown in a screenshot. */
+      var shelf;
+      if (tier === 'circulation') {
+        shelf = ui.h('details', 'w-shelf shelf-' + tier);
+        if (focusId && list.some(function (x) { return x.id === focusId; })) shelf.open = true;
+        ui.add(shelf, ui.add(ui.h('summary'), head));
+      } else ui.add((shelf = ui.h('section', 'w-shelf shelf-' + tier)), head);
+      shelf.id = 'shelf-' + tier;
+      var done = {};
+      list.forEach(function (w) {
+        var t = w.thread && threads[w.thread];
+        if (!t) { ui.add(shelf, item(ui, w, ix, onNode)); return; }
+        if (done[w.thread]) return;
+        done[w.thread] = true;
+        var members = list.filter(function (x) { return x.thread === w.thread; });
+        var elsewhere = all.filter(function (x) { return x.thread === w.thread && x.rests_on !== tier; });
+        var sec = ui.h('details', 'w-thread');
+        sec.id = 'thread-' + w.thread + '--' + tier;
+        sec.setAttribute('data-thread', w.thread);
+        if (focusId && members.some(function (x) { return x.id === focusId; })) sec.open = true;
+        var sum = ui.h('summary');
+        var st2 = count(members, function (x) { return STATUS[x.status] || x.status; });
+        ui.add(sum, ui.h('span', 'w-thread-k', 'A thread: ' + members.length + (members.length === 1 ? ' claim' : ' claims') + ' on this shelf'),
+          ui.h('span', 'w-thread-t', t.title), ui.h('time', null, members[members.length - 1].date + (members.length > 1 && members[0].date !== members[members.length - 1].date ? ' to ' + members[0].date : '')),
+          ui.h('span', 'w-thread-s', Object.keys(st2).map(function (k) { return k + ': ' + st2[k]; }).join(' · ')));
+        ui.add(sec, sum, ui.h('p', 'w-thread-note', t.note));
+        if (elsewhere.length) {
+          var by = count(elsewhere, function (x) { return RESTS[x.rests_on][0]; });
+          ui.add(sec, ui.h('p', 'w-thread-else', 'More of this thread rests on something else and sits on its own shelf: ' +
+            Object.keys(by).map(function (k) { return k + ' (' + by[k] + ')'; }).join(', ') + '. Sharing a thread joins claims by time, not by evidence.'));
+        }
+        members.forEach(function (x) { ui.add(sec, item(ui, x, ix, onNode)); });
+        ui.add(shelf, sec);
+      });
+      ui.add(box, shelf);
     });
     if (!shown.length) ui.add(box, ui.h('p', 'note', 'No claim on the Watch matches both filters.'));
   };
