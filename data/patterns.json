@@ -165,7 +165,7 @@
  {
   "id": "hidden-hand",
   "label": "The hidden hand behind the oracle",
-  "summary": "In Bel and the Dragon the king believes Bel eats its offerings; Daniel strews ashes, and footprints show the priests came 'under the table' by 'a privy entrance'. Lucian says Alexander of Abonoteichus made his serpent god 'speak' through a tube from a hidden assistant and read sealed questions by lifting the seals; decoy questions drew answers fitted to their cover story. Both texts are hostile.",
+  "summary": "In Bel and the Dragon the king believes Bel eats its offerings; Daniel strews ashes, and footprints show the priests came 'under the table' by 'a privy entrance'. Lucian says Alexander of Abonoteichus made his serpent god 'speak' through a tube from a hidden assistant and read sealed questions by lifting the seals; decoy questions drew answers fitted to their cover story. Herodotus tells how six Persian nobles let the first horse to neigh at sunrise choose their king; Darius's groom, who said he had 'a charm which is sure not to fail', arranged it with a mare, and thunder from a clear sky sealed it. Bel and Lucian are hostile; Herodotus gives two Persian versions of the trick.",
   "sources": [
    {
     "tradition": "Hellenistic Jewish (Apocrypha; Greek additions to Daniel)",
@@ -196,6 +196,16 @@
     "url": "https://archive.org/download/worksoflucianofs02luciuoft/worksoflucianofs02luciuoft_djvu.txt",
     "verified": "primary",
     "says": "Clients hand in questions sealed in scrolls. Alexander lifts the seals with a heated needle or a mould, reads, answers and reseals them, and clients ask how he could know unless he were a god. Lucian tests him: he puts one question in two packets under different names, has his servant give a false purpose, and gets answers fitted to the cover story."
+   },
+   {
+    "tradition": "Greek history (5th century BC)",
+    "work": "Herodotus, Histories",
+    "passage": "III.84-88",
+    "translation": "George Rawlinson (1858). Public domain.",
+    "quote": "I have a charm which is sure not to fail.",
+    "url": "http://classics.mit.edu/Herodotus/history.mb.txt",
+    "verified": "primary",
+    "says": "The six nobles agree that the one whose horse first neighs after sunrise will be king. Darius asks his groom Oebares for a plan; Oebares says he has a charm, and that night leads Darius's horse round and round a mare it favours, tethered in the suburb. In the morning the horse neighs at that spot, lightning and thunder come 'though the sky was clear and bright', and the other five bow to Darius as king. Other Persians, Herodotus says, tell it differently: Oebares stroked the mare, hid his hand, and put it to the horse's nostrils. Darius later set up a carving crediting 'his good horse' and 'his good groom Oebares'."
    }
   ],
   "texts": [],
@@ -207,6 +217,10 @@
    {
     "ref": "Lucian, Alexander 12-26",
     "text": "Lucian was Alexander's enemy and the mechanics are known only from him; the cult is attested independently by coins and statues, so his account can be taken as neither simply invented nor simply accurate."
+   },
+   {
+    "ref": "Herodotus, Histories III.84-88",
+    "text": "Herodotus wrote generations after the event, gives two versions of the trick without choosing between them, and also reports a thunderclap from a clear sky that no groom arranged."
    }
   ],
   "corpus": []

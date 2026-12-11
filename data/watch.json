@@ -1710,5 +1710,125 @@
   "touches": [
    "openai"
   ]
+ },
+ {
+  "id": "amodei-horse-2026-12",
+  "date": "2026-12-11",
+  "title": "A post on X says Dario Amodei “consults his horse” before major decisions; the words trace to a passage in TIME’s profile of him",
+  "claimed_by": "Liquid (@liquidtrading), on X",
+  "standing": "An account on X with a business checkmark. Its post names Anthropic by its stock ticker and gives no source. The words trace to TIME’s Person of the Year profile of Amodei, published the day before.",
+  "claim": "JUST IN: Anthropic ($ANT) CEO Dario Amodei says he “consults his horse” before making major decisions, asking for its opinion and reading its facial expressions.",
+  "source": "its post on X, 11 Dec 2026, read on a screenshot given to this project and as a search result",
+  "url": "https://x.com/liquidtrading/status/2131179397780754548",
+  "kind": "reported",
+  "status": "partly checked",
+  "why": "It circulated widely the day after TIME named Amodei its Person of the Year, under a stock ticker, and the posts that passed it on set it beside the story of Caligula’s horse. It shows what a passage can lose on the way to a headline: the place, the reason he gives and his own hedge.",
+  "checks": [
+   {
+    "what": "TIME’s profile, in the writer’s words: “When he decamps to his vacation home in Italy, he likes to talk big decisions through with his horse, Calypso.” Then Amodei’s: “Horses have this wonderful property that they help to slow down the human heart rate,” he explains. “They sync their heart rate with you, and so you’re immediately calm when you talk to them. And then you can just describe the decision to them and ask them what they think, and read the expression on their face. It sounds crazy, but it’s surprisingly effective.”",
+    "result": "supports",
+    "source": "TIME, Person of the Year 2026 profile (Billy Perrigo), 10 Dec 2026",
+    "url": "https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei/",
+    "verified": "secondary"
+   },
+   {
+    "what": "The setting in the same profile: the passage follows “He seemed buoyant and energetic but confessed he had not been sleeping much. To ease the stress, he feeds his four chickens in the morning, takes a daily swim, and observes a no-screens policy before bed.” The profile says the interview was the first of two, on the afternoon of Election Day, when he had spent part of the day in meetings ahead of the company’s share offering.",
+    "result": "partly supports",
+    "source": "TIME, Person of the Year 2026 profile (Billy Perrigo), 10 Dec 2026",
+    "url": "https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei/",
+    "verified": "secondary"
+   },
+   {
+    "what": "The post’s quoted words “consults his horse”, sought in the profile. The word “consults” does not appear in it.",
+    "result": "not found",
+    "source": "TIME, Person of the Year 2026 profile (Billy Perrigo), 10 Dec 2026",
+    "url": "https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei/",
+    "verified": "secondary"
+   },
+   {
+    "what": "A later post (below) says Caligula “made his horse Incitatus a senator”. Suetonius describes the horse’s marble stall, ivory manger and house, and says: “and it is also said that he planned to make him consul.” It does not say the horse was made a senator.",
+    "result": "does not support",
+    "source": "Suetonius, Life of Caligula 55, Loeb Classical Library (1913), on LacusCurtius",
+    "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Suetonius/12Caesars/Caligula*.html",
+    "verified": "primary"
+   },
+   {
+    "what": "Cassius Dio on the same horse: Caligula “even promised to appoint him consul, a promise that he would certainly have carried out if he had lived longer.” A promise of the consulship, not a seat in the Senate.",
+    "result": "does not support",
+    "source": "Cassius Dio, Roman History 59.14, translated by E. Cary, Loeb Classical Library (1924), on LacusCurtius",
+    "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/59*.html",
+    "verified": "primary"
+   }
+  ],
+  "responses": [
+   {
+    "who": "Dario Amodei and Anthropic",
+    "what": "No statement on the posts was found in a search on 11 Dec 2026."
+   }
+  ],
+  "travelled": [
+   {
+    "date": "2026-12-10",
+    "who": "TIME (Billy Perrigo), in its Person of the Year profile",
+    "said": "When he decamps to his vacation home in Italy, he likes to talk big decisions through with his horse, Calypso. … “And then you can just describe the decision to them and ask them what they think, and read the expression on their face. It sounds crazy, but it’s surprisingly effective.”",
+    "source": "TIME, 10 Dec 2026",
+    "url": "https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei/",
+    "verified": "secondary",
+    "cites": "two interviews with Amodei"
+   },
+   {
+    "date": "2026-12-11",
+    "who": "Liquid (@liquidtrading), on X",
+    "said": "JUST IN: Anthropic ($ANT) CEO Dario Amodei says he “consults his horse” before making major decisions, asking for its opinion and reading its facial expressions.",
+    "source": "its post on X, read on a screenshot given to this project and as a search result",
+    "url": "https://x.com/liquidtrading/status/2131179397780754548",
+    "verified": "secondary",
+    "cites": "no source named",
+    "changed": "“Talk big decisions through with his horse” becomes “consults his horse”, in quotation marks, “before making major decisions”. The place (“When he decamps to his vacation home in Italy”), the passage on easing stress, the reason he gives (the heart rate) and “It sounds crazy” are dropped. Adds the company’s stock ticker."
+   },
+   {
+    "date": "2026-12-11",
+    "who": "Crypto India, on X",
+    "said": "JUST IN: Anthropic CEO Dario Amodei says he consults his horse 'Calypso' before making major decisions. “Horses have this wonderful property that they help to slow down the human heart rate. They sync their heart rate with you, and so you’re immediately calm when you talk to",
+    "source": "its post on X, read only as a search result, which cuts it off at this point",
+    "url": "https://x.com/CryptooIndia/status/2131282802654277677",
+    "verified": "unverified",
+    "cites": "no source named",
+    "changed": "Keeps “consults his horse” and “before making major decisions”, without quotation marks. Adds the horse’s name and gives two of Amodei’s sentences from TIME word for word, with the heart-rate reason."
+   },
+   {
+    "date": "2026-12-11",
+    "who": "David Sacks, on X, quoting Liquid’s post",
+    "said": "It worked for Caligula",
+    "source": "his post on X, read on a screenshot given to this project (not linked)",
+    "verified": "secondary",
+    "cites": "Liquid’s post",
+    "changed": "Adds a comparison with the Roman emperor Caligula."
+   },
+   {
+    "date": "2026-12-11",
+    "who": "A pseudonymous investor account on X, quoting Liquid’s post",
+    "said": "This is like when Caligula made his horse Incitatus a senator. A $1.6 trillion company, folks.",
+    "source": "a post on X, read on a screenshot given to this project (not linked)",
+    "verified": "secondary",
+    "cites": "Liquid’s post",
+    "changed": "Names the horse, Incitatus, and says Caligula made it a senator (the checks above give the two ancient accounts). Adds a figure for the company’s value."
+   }
+  ],
+  "travelled_summary": "Five steps in about a day, all resting on one passage of TIME’s profile. None of the posts read names TIME, and none adds a second account of the habit.",
+  "open": [
+   "Whether a horse and a person bring their heart rates into step, as Amodei says. Not checked here.",
+   "Which decisions he has talked through with the horse. The profile does not say."
+  ],
+  "cautions": [
+   "The words “consults his horse” are in quotation marks in Liquid’s post but are not in the profile. The profile’s own words are “talk big decisions through with his horse”.",
+   "“Before making major decisions” leaves out where the profile places the habit (“When he decamps to his vacation home in Italy”) and the passage it sits in, on how he eases stress.",
+   "The profile gives no cue on whether the remark was meant lightly. His own words include “It sounds crazy”.",
+   "Two of the posts were read only on a screenshot of the replies to Liquid’s post, which gives their times as hours before it was taken.",
+   "This record was gathered and worded with AI models made by Anthropic, whose chief executive is its subject. A person independent of Anthropic should re-read these sources."
+  ],
+  "touches": [
+   "anthropic"
+  ]
  }
 ]
